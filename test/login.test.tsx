@@ -51,7 +51,8 @@ describe("login", () => {
     const user = userEvent.setup();
     renderApp("/entrar");
     await screen.findByLabelText("Usuario");
-    for (const u of ["admin", "vendedor", "comprador", "comprador2"]) {
+    expect(screen.queryByRole("button", { name: /Usar admin/ })).toBeNull(); // it moderates, and may have its own password
+    for (const u of ["vendedor", "comprador", "comprador2"]) {
       expect(screen.getByRole("button", { name: new RegExp(`^Usar ${u},`) })).toBeInTheDocument();
     }
     expect(screen.getByText(/la contraseña es igual al usuario/)).toBeInTheDocument();

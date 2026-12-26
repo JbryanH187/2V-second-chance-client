@@ -9,7 +9,6 @@ import { QueuedLoginNotice } from "../offline/PendingSections";
 import "../styles/sell.css";
 
 const DEMO_USERS = [
-  ["admin", "admin", "administración"],
   ["vendedor", "vendedor", "publica y administra anuncios"],
   ["comprador", "comprador", "aparta artículos"],
   ["comprador2", "comprador2", "compite por el mismo artículo"],

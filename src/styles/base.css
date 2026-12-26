@@ -50,7 +50,9 @@ main:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 ::selection { background: var(--brasa); color: var(--sobre); }
 input, textarea { caret-color: var(--brasa); }
-button, a { touch-action: manipulation; }
+/* A double tap never zooms: Safari asks the element under the finger, not the page. Installed, a pinch does not either. */
+body * { touch-action: manipulation; }
+html.app, html.app body * { touch-action: pan-x pan-y; }
 
 .vh:where(:not(:focus-within, :active)),
 .visually-hidden:where(:not(:focus-within, :active)) {
