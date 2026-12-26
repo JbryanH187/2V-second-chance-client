@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es-MX" data-luz="noche">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#16100c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="2V · Second Chance: un lugar para comprar y vender cosas buenas que ya tuvieron una vida." />
+    <meta name="apple-mobile-web-app-title" content="2V" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>2V · Second Chance</title>
+    <script>
+      // Before the first paint: the remembered theme, so day never flashes night (or the other way round).
+      try {
+        var t = localStorage.getItem("relevo.theme");
+        if (t === "dia" || t === "noche") {
+          var d = document.documentElement;
+          d.dataset.luz = t;
+          document.querySelector("meta[name=theme-color]").setAttribute("content", t === "dia" ? "#e9dccb" : "#16100c");
+          document.querySelector("meta[name=color-scheme]").setAttribute("content", t === "dia" ? "light" : "dark");
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
