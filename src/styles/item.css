@@ -1,0 +1,63 @@
+/* One thing: the story first. */
+.one .sh { margin: -0.75rem calc(var(--gut) * -1) 0; height: min(38svh, 30rem); }
+.one > div > .sh { margin-inline: calc(var(--gut) * -1); }
+.one .lead { margin: 1rem 0 0.9rem; font-size: 1.5rem; min-height: 1.85rem; }
+.one h1 { margin-top: 0; font-size: 1.625rem; }
+.one .by { color: var(--mute); margin-top: 0.6rem; }
+.one .cost { color: var(--ink); font: 600 1.5rem/1.3 var(--font-display); margin: 0.25rem 0 1.25rem; }
+.one .cost small { font: 400 1rem var(--font-body); color: var(--mute); }
+.one .rest { color: var(--mute); margin-top: 2.25rem; max-width: 60ch; }
+.one .rest:empty { display: none; }
+.one dl { margin: 1.75rem 0 0; }
+.one dl div { padding: 1rem 0; border-top: 1px solid var(--hair); }
+.one dt { color: var(--mute); font-size: 0.9375rem; }
+.one dd { margin: 0.1rem 0 0; }
+.one .cr { margin-top: 1.5rem; color: var(--mute); font-size: 0.875rem; }
+.one .do { margin-top: 1.5rem; }
+.one .do > p, .one .do .msg { margin-bottom: 1rem; }
+.one .state { font: 600 1.25rem/1.2 var(--font-display); margin-bottom: 1rem; }
+
+/* Front and back of a garment: two pictures side by side, the second one peeking. */
+.duo { padding: 0; gap: 0; margin: -0.75rem 0 0; }
+.duo li { flex-basis: 88%; }
+.one .duo .sh { margin: 0; height: min(46svh, 34rem); }
+.one > div > .sh, .duo { -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+.one .duo .sh { height: min(38svh, 34rem); }
+.duo { margin-inline: calc(var(--gut) * -1); }
+
+/* The hand-over: the baton runs from the seller to you, then burns down. */
+.held { margin-bottom: 1.25rem; }
+.held .run { display: flex; justify-content: space-between; color: var(--mute); font-size: 0.9375rem; margin-bottom: 0.5rem; }
+.held .run b { color: var(--ink); font-weight: 600; }
+.held .lane { height: 4px; background: var(--hair); margin-bottom: 0.9rem; overflow: hidden; transform: skewX(-30deg); }
+.held .lane i { display: block; height: 100%; background: var(--brasa); transform-origin: right; transform: scaleX(var(--left, 1)); transition: transform 1s linear; }
+.yours { display: flex; align-items: baseline; justify-content: space-between; }
+.yours strong { font: 600 1.5rem/1 var(--font-display); }
+.yours .t { font: 600 2.75rem/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.held.new .lane { animation: settle 0.42s var(--pop); transform-origin: 50% 0; }
+@keyframes settle { from { transform: skewX(-16deg) scaleY(13); } to { transform: skewX(-30deg); } }
+.held.new .run b { animation: arrive 0.5s 0.18s var(--pop) backwards; }
+@keyframes arrive { from { transform: translateX(-9rem); opacity: 0; } to { transform: none; opacity: 1; } }
+.held.new + .btn--c { animation: rise 0.32s 0.3s var(--pop) backwards; }
+@keyframes rise { from { transform: translateY(1.25rem); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* The one authored moment: the lit stroke of the V crosses the picture and the thing wakes up behind it. */
+.wake, .wake i, .wake b { position: absolute; inset: 0; pointer-events: none; }
+.wake { z-index: 2; }
+.wake i { background: var(--paper); opacity: 0.82; animation: dusk 0.16s linear, open 0.82s 0.16s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
+.wake b { background: var(--brasa); clip-path: polygon(-6% 0, -3% 0, -17% 100%, -20% 100%); animation: stroke 0.82s 0.16s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
+@keyframes dusk { from { opacity: 0; } to { opacity: 0.82; } }
+@keyframes open { from { clip-path: polygon(-6% 0, 120% 0, 120% 100%, -20% 100%); } to { clip-path: polygon(120% 0, 246% 0, 246% 100%, 106% 100%); } }
+@keyframes stroke { from { clip-path: polygon(-6% 0, -3% 0, -17% 100%, -20% 100%); } to { clip-path: polygon(120% 0, 123% 0, 109% 100%, 106% 100%); } }
+
+@media (min-width: 800px) {
+  .one.pg > div { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3.5rem; align-items: start; }
+  .one > div > .sh, .one .duo .sh { margin: 0; height: min(76svh, 46rem); }
+  .one > div > .sh { position: sticky; top: 6rem; -webkit-mask: none; mask: none; }
+  .one .duo .sh { position: relative; top: auto; }
+  .duo { margin: 0; gap: 0.75rem; -webkit-mask: none; mask: none; }
+  .duo li { flex-basis: 80%; }
+  .one .lead { margin-top: 0; font-size: 2rem; }
+  .one h1 { font-size: 1.875rem; }
+  .one .note { text-align: left; }
+}

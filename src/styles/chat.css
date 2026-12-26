@@ -1,0 +1,38 @@
+/* Chat: the seller speaks in the serif voice, as everywhere else. */
+.talk { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar) - var(--tabs) - var(--st) - var(--sb) - 0.75rem); max-width: 40rem; margin: auto; }
+.pg:has(.talk) { padding-bottom: 0; }
+.strip { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--hair); width: 100%; text-decoration: none; }
+.strip .sh { width: 3.5rem; aspect-ratio: 1; }
+.strip h1 { font-size: 1.125rem; }
+.strip .s { color: var(--mute); }
+.strip .t { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+
+.msgs { margin: 0; padding: 1.5rem 0; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.1rem; }
+.msgs li { max-width: 85%; overflow-wrap: anywhere; }
+.msgs .them { font-size: 1.4rem; }
+.msgs .me { align-self: flex-end; background: var(--lift); padding: 0.7rem 1rem; }
+.msgs .me.sending { opacity: 0.6; }
+.msgs .in { animation: said 0.24s var(--pop); }
+.msgs .meet { align-self: stretch; max-width: none; border: 1px solid var(--hair); padding: 1rem; display: grid; gap: 0.15rem; color: var(--mute); }
+.msgs .meet .bat { font-size: 1.25rem; margin-bottom: 0.35rem; }
+.meet strong { color: var(--ink); font: 600 1.25rem/1.2 var(--font-display); }
+.meet a { color: var(--ink); text-underline-offset: 0.3em; padding: 0.6rem 0; width: max-content; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.meet .acts { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.25rem; }
+.meet .acts button { min-height: 2.75rem; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+.msgs .retry { align-self: flex-end; max-width: none; }
+.msgs .retry button { min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+.msgs .closed { align-self: stretch; max-width: none; color: var(--mute); text-align: center; }
+
+.quick { display: flex; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut); }
+.quick button { white-space: nowrap; min-height: 2.75rem; text-decoration: underline; text-underline-offset: 0.3em; }
+.talk .pin { display: flex; align-items: center; gap: 0.35rem; min-height: 3.25rem; width: 100%; font-weight: 600; border-top: 1px solid var(--hair); }
+.talk .pin[hidden] { display: none; }
+.put { position: sticky; bottom: calc(var(--tabs) + var(--sb)); background: var(--paper); display: flex; align-items: center; gap: 0.25rem; padding: 0.6rem 0; }
+.put input { flex: 1; min-width: 0; height: 3rem; border: 0; border-radius: 0; background: var(--lift); padding: 0 1rem; }
+.put input::placeholder { color: var(--mute); }
+.put input:focus-visible { outline-offset: -2px; }
+.put .send { min-height: 3rem; min-width: 2.75rem; padding: 0 0.25rem; font-weight: 700; }
+.put .send[disabled] { color: var(--mute); }
+.talk .shut { padding: 1rem 0; color: var(--mute); text-align: center; border-top: 1px solid var(--hair); }
+.sheet .when { margin-top: 1rem; }
+.sheet .when .fi { font-size: 1rem; }
