@@ -1,0 +1,52 @@
+/*
+ * 2V · Second Chance: tokens. Source: docs/diseno.md (60-30-10).
+ * Night is the main face; day is sand, never white. The ember (--brasa) is only for the lit stroke.
+ */
+:root {
+  --paper: #16100c; /* 60 %: base */
+  --lift: #231913; /* 30 %: surfaces */
+  --hair: #3a2b21; /* 30 %: lines */
+  --ink: #f0e2d0; /* 30 %: text */
+  --mute: #b9a48e; /* 30 %: secondary text */
+  --brasa: #ff7a30; /* 10 %: the lit stroke, nothing else */
+  --ring: #ff7a30; /* focus ring: the ember at night, a darker one by day so it keeps 3:1 */
+  --sobre: #16100c; /* text on the ember */
+  --lamp: radial-gradient(circle at 50% 42%, #dcbd9c 0, #ab825f 42%, #3f2a1c 100%);
+  --tibia: brightness(0.8) contrast(1.06) saturate(0.92) sepia(0.16);
+  --scrim: rgb(10 7 5 / 0.65);
+
+  --font-voz: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-display: "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --pop: cubic-bezier(0.16, 1, 0.3, 1);
+  --gut: 1.25rem;
+  --bar: 3.25rem;
+  --tabs: 3.5rem;
+  --st: env(safe-area-inset-top, 0px);
+  --sb: env(safe-area-inset-bottom, 0px);
+  --col: max(var(--gut), calc(50vw - 33.5rem)); /* left edge of the 72 rem column on wide screens */
+}
+
+[data-luz="dia"] {
+  --paper: #e9dccb;
+  --lift: #f3e9db;
+  --hair: #cbb79f;
+  --ink: #1e1410;
+  --mute: #5e4a3a;
+  --brasa: #f0601a;
+  --ring: #b8430a;
+  --sobre: #1e1410;
+  --lamp: radial-gradient(circle at 50% 42%, #fbf3e8 0, #ecd9c2 48%, #c9ab8a 100%);
+  --tibia: brightness(0.96) saturate(0.95) sepia(0.1);
+  --scrim: rgb(30 20 16 / 0.45);
+}
+
+@media (min-width: 800px) {
+  :root {
+    --gut: 2.5rem;
+    --tabs: 0px;
+    --bar: 4.5rem;
+  }
+}

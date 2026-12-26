@@ -1,0 +1,233 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper);
+  color-scheme: dark;
+  scrollbar-color: var(--hair) var(--paper);
+  scroll-padding: calc(var(--bar) + 1rem) 0 calc(var(--tabs) + 1rem);
+  touch-action: manipulation;
+}
+html[data-luz="dia"] { color-scheme: light; }
+
+html, body { margin: 0; overflow-x: clip; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  padding: calc(var(--bar) + var(--st)) 0 calc(var(--tabs) + var(--sb));
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+h1, h2, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; }
+a { color: inherit; }
+p { text-wrap: pretty; }
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+h1 { font-size: 2rem; }
+h2 { font-size: 1.25rem; }
+h1:focus { outline: none; }
+main:focus { outline: none; }
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+::selection { background: var(--brasa); color: var(--sobre); }
+input, textarea { caret-color: var(--brasa); }
+button, a { touch-action: manipulation; }
+
+.vh:where(:not(:focus-within, :active)),
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+.ico {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* The voice of whoever had it before: Instrument Serif italic, and nobody else speaks in italic. */
+.voz { font: italic 400 1.5rem/1.22 var(--font-voz); letter-spacing: -0.005em; text-wrap: pretty; }
+
+/* The lit stroke, as a small baton. */
+.bat {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.95em;
+  margin: 0 0.5em 0 0.15em;
+  background: var(--brasa);
+  transform: skewX(-16deg);
+  border-radius: 1px;
+  vertical-align: -0.12em;
+  flex: none;
+}
+
+.skip {
+  position: fixed;
+  z-index: 9;
+  left: 1rem;
+  top: -6rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.75rem 1rem;
+}
+.skip:focus { top: 1rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  background: var(--brasa);
+  color: var(--sobre);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0;
+  clip-path: polygon(0.75rem 0, 100% 0, calc(100% - 0.75rem) 100%, 0 100%);
+  transition: transform 0.12s var(--ease), filter 0.15s var(--ease);
+}
+.btn:hover { filter: brightness(1.1); }
+.btn:active { transform: scale(0.985); }
+.btn:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--sobre); }
+.btn[disabled], .btn[aria-disabled="true"] { background: var(--lift); color: var(--mute); filter: none; cursor: not-allowed; }
+.btn--c { background: var(--ink); color: var(--paper); scroll-margin-bottom: 1rem; }
+.btn--c:hover { filter: none; background: var(--ink); }
+.btn--c:focus-visible { box-shadow: inset 0 0 0 3px var(--paper); }
+.btn--q { background: none; color: var(--ink); clip-path: none; font-weight: 500; text-decoration: underline; text-underline-offset: 0.3em; }
+.btn--q:hover { background: none; filter: none; }
+.btn--q:focus-visible { outline: 2px solid var(--ring); box-shadow: none; }
+.btn--q[disabled] { background: none; }
+.btn + .btn { margin-top: 0.5rem; }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- Fields ---------- */
+.field { display: grid; gap: 0.35rem; min-width: 0; }
+.field__label { font-weight: 600; }
+.field__hint { color: var(--mute); font-size: 0.9375rem; }
+.field__error { display: flex; align-items: flex-start; gap: 0.5rem; font-weight: 600; font-size: 0.9375rem; }
+.field__error svg { margin-top: 0.15rem; width: 1rem; height: 1rem; }
+
+.fi {
+  width: 100%;
+  min-height: 3.25rem;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  background: none;
+  font-size: 1.25rem;
+  border-radius: 0;
+  padding: 0;
+}
+.fi::placeholder { color: var(--mute); }
+.fi:focus { outline: none; border-bottom: 3px solid var(--ring); }
+.fi[aria-invalid="true"] { border-bottom-width: 3px; }
+textarea.fi { font-size: 1.0625rem; resize: none; padding-top: 0.5rem; line-height: 1.5; }
+select.fi { appearance: none; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9a48e' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0 center / 1.25rem; padding-right: 1.75rem; }
+[data-luz="dia"] select.fi { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235e4a3a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); }
+select.fi option { background: var(--lift); color: var(--ink); }
+
+.opt { display: flex; align-items: center; gap: 0.9rem; min-height: 4rem; border-top: 1px solid var(--hair); font-weight: 500; cursor: pointer; }
+.opt input, .chk input { width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--brasa); flex: none; }
+.opt small { display: block; font-size: 0.9375rem; color: var(--mute); font-weight: 400; }
+.chk { display: flex; align-items: center; gap: 0.8rem; min-height: 2.75rem; cursor: pointer; }
+.chk__n { margin-left: auto; color: var(--mute); font-size: 0.9375rem; }
+
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; font-weight: 600; margin-bottom: 0.25rem; }
+
+.note { color: var(--mute); margin-top: 0.75rem; text-align: center; }
+.oops { color: var(--ink); font-weight: 600; margin-top: 1rem; }
+.oops:empty { display: none; }
+.hint { color: var(--mute); }
+
+/* ---------- Sheet (native <dialog>: focus containment, Esc and focus return come free) ---------- */
+dialog.sheet {
+  border: 0;
+  margin: auto 0 0;
+  width: 100%;
+  max-width: none;
+  background: var(--lift);
+  color: var(--ink);
+  padding: 1.5rem var(--gut) calc(1rem + var(--sb));
+  max-height: 85svh;
+  overscroll-behavior: contain;
+}
+dialog.sheet[open] { animation: sheet 0.3s var(--pop); }
+dialog.sheet::backdrop { background: var(--scrim); }
+@keyframes sheet { from { transform: translateY(100%); } to { transform: none; } }
+.sheet h2 { margin-bottom: 1rem; }
+.sheet .act { display: flex; align-items: center; width: 100%; min-height: 3.5rem; border-top: 1px solid var(--hair); font-weight: 500; text-decoration: none; }
+.sheet .act.bad { text-decoration: underline; text-underline-offset: 0.3em; }
+.sheet .btn { margin-top: 1.25rem; }
+.sheet fieldset { margin: 0 0 1rem; }
+.sheet .fi { height: 3rem; min-height: 3rem; font-size: 1.125rem; }
+.sheet__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.sheet__bar h2 { margin-bottom: 0; }
+.sheet__bar button { min-height: 2.75rem; min-width: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+.sheet__sub { margin: 0.25rem 0 1rem; color: var(--mute); }
+
+@media (min-width: 800px) {
+  dialog.sheet { margin: auto; width: 26rem; }
+  dialog.sheet[open] { animation-name: said; }
+  .btn { max-width: 24rem; }
+}
+
+@keyframes said { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
+
+/* A strip that swipes: the home and the front and back of a garment. Here, not in a screen's own file: styles load per
+   route, and an item opened from a link never loads the home. */
+.rail { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.rail::-webkit-scrollbar { display: none; }
+.rail li { flex: 0 0 85%; scroll-snap-align: start; }
+.rail a { display: block; width: 100%; text-decoration: none; }
+/* Safari treats a link or a picture as something to drag, which steals the swipe. */
+.rail a, .rail img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.rail a { touch-action: pan-x pan-y; }
+.rail img { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+::view-transition-group(*) { animation-duration: 0.3s; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
+
+@media (min-width: 800px) { h1 { font-size: 2.75rem; } }

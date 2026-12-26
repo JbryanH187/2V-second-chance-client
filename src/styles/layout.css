@@ -1,0 +1,128 @@
+/* App shell: one slim fixed header, four tabs (bottom on phones, in the header from 800 px) and the pictures. */
+
+/* Header: one quiet line that never leaves. It borrows the page title once that scrolls away. */
+.bar {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  height: calc(var(--bar) + var(--st));
+  padding: var(--st) var(--gut) 0;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bar::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--hair); opacity: 0; transition: opacity 0.2s var(--ease); }
+.bar.on::after { opacity: 1; }
+.bar .back { width: 2.75rem; height: 2.75rem; margin-left: -0.7rem; display: grid; place-items: center; }
+.bar .back[hidden] { display: none; }
+.bar .who { position: relative; flex: 1; height: 2.75rem; min-width: 0; }
+.bar .who > * {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+  white-space: nowrap;
+}
+.bar .mark { font: 650 1.5rem/1 var(--font-display); letter-spacing: -0.04em; gap: 0.7rem; text-decoration: none; }
+.bar .mark svg { height: 1.35rem; width: auto; }
+.bar .mark path:last-child { animation: ignite 0.7s 0.15s var(--pop) backwards; }
+@keyframes ignite { from { opacity: 0.15; } to { opacity: 1; } }
+.full-name { font: italic 400 1.2rem/1 var(--font-voz); letter-spacing: 0; color: var(--mute); opacity: 0; transition: opacity 0.2s var(--ease); }
+.bar.home .full-name { opacity: 1; }
+.bar .here { font-weight: 600; opacity: 0; transform: translate3d(0, 0.4rem, 0); max-width: 100%; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.bar.on.t .mark { opacity: 0; visibility: hidden; }
+.bar.on.t .here { opacity: 1; transform: none; }
+.luz { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; margin-right: -0.7rem; color: var(--mute); }
+.luz .sol { display: none; }
+[data-luz="dia"] .luz .sol { display: block; }
+[data-luz="dia"] .luz .luna { display: none; }
+
+.tabs {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  height: calc(var(--tabs) + var(--sb));
+  padding-bottom: var(--sb);
+  background: var(--paper);
+  box-shadow: 0 -1px 0 var(--hair);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.tabs a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mute);
+  text-decoration: none;
+}
+.tabs a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.tabs a:focus-visible { outline-offset: -4px; }
+/* The sliding stroke: the lit one, "you are here". */
+.ind { position: absolute; top: -1px; left: 0; width: 25%; height: 3px; transition: transform 0.28s var(--pop), opacity 0.2s var(--ease); pointer-events: none; }
+.ind::before { content: ""; display: block; width: 1.75rem; height: 3px; margin: auto; background: var(--brasa); transform: skewX(-30deg); }
+.ind[data-none] { opacity: 0; }
+
+.pg { padding: 0.75rem var(--gut) 3rem; max-width: 72rem; margin: auto; }
+.pg--narrow { max-width: 40rem; }
+
+.say {
+  position: fixed;
+  z-index: 6;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: calc(var(--tabs) + var(--sb) + 0.75rem);
+  margin: auto;
+  max-width: 26rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.9rem 1.1rem;
+  border-radius: 4px;
+}
+.say:empty { display: none; }
+
+@media (min-width: 800px) {
+  .pg { padding-top: 1.5rem; }
+  .bar { padding-inline: var(--col); }
+  .tabs { inset: 0 var(--col) auto auto; height: 4.5rem; padding: 0; background: none; box-shadow: none; display: flex; gap: 2rem; }
+  .tabs a { flex-direction: row; font-size: 1rem; }
+  .tabs .ico { display: none; }
+  .tabs a[aria-current="page"]::before { content: ""; position: absolute; bottom: 1rem; width: 100%; height: 3px; background: var(--brasa); transform: skewX(-30deg); }
+  .ind { display: none; }
+  .luz { margin-right: 23rem; }
+}
+
+/* ---------- Pictures: no photo has an edge ---------- */
+.sh { display: block; position: relative; overflow: hidden; background: var(--lift); isolation: isolate; }
+.sh img { width: 100%; height: 100%; transition: transform 0.5s var(--ease); }
+.cut { background: var(--lamp); }
+.cut img { object-fit: contain; mix-blend-mode: multiply; padding: 12%; filter: contrast(1.08) brightness(1.04); }
+.full img { object-fit: cover; filter: var(--tibia); }
+@media (hover: hover) {
+  .grid a:hover img, .rail a:hover img { transform: scale(1.03); }
+}
+
+/* An item with no photo is never drawn: its name, set in type, on the lamp. */
+.tile { background: var(--lamp); color: var(--sobre); display: grid; place-items: center; text-align: center; container-type: inline-size; }
+.tile > span { padding: 14cqw; font: 650 clamp(0.95rem, 11cqw, 2.25rem) / 1.08 var(--font-display); letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: anywhere; }
+.tile--mini > span { padding: 0; font-size: 1.5rem; }
+
+/* ---------- Offline banner and update toast ---------- */
+.offline-banner { margin: 0; padding: 0.5rem var(--gut); background: var(--lift); color: var(--mute); font-size: 0.9375rem; text-align: center; border-bottom: 1px solid var(--hair); }
+.toast-live { position: fixed; inset-inline: var(--gut); inset-block-end: calc(var(--tabs) + var(--sb) + 0.75rem); z-index: 7; display: grid; justify-items: center; pointer-events: none; }
+.toast { pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; max-width: 32rem; padding: 0.5rem 1.1rem; background: var(--ink); color: var(--paper); border-radius: 4px; }
+.toast__text { font-weight: 600; }
+.toast button { min-height: 2.75rem; min-width: 2.75rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
+.toast :focus-visible { outline-color: var(--paper); }
+@media (min-width: 800px) { .toast-live { inset-block-end: 1.5rem; } }
+
+/* Someone wrote: a quiet mark on the tab, in ink (ember is only for what moves or changes hands). */
+.tabs a { position: relative; }
+.news { position: absolute; top: 0.55rem; left: calc(50% + 0.6rem); width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ink); }
+@media (min-width: 800px) { .news { top: 1.4rem; left: auto; right: -0.7rem; } }

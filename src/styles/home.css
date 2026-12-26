@@ -1,0 +1,68 @@
+/* Home: one thing, close enough to touch. */
+.hero { position: relative; margin: -0.75rem calc(var(--gut) * -1) 0; isolation: isolate; }
+/* The room takes the colour of the picture on screen: one layer per picture, blended by the swipe (Home.tsx). */
+.room { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(var(--paper), var(--room) 30%, var(--room) 58%, var(--paper) 92%); }
+[data-luz="dia"] .room { --room-day: color-mix(in srgb, var(--room) 26%, var(--paper)); background: linear-gradient(var(--paper), var(--room-day) 30%, var(--room-day) 58%, var(--paper) 92%); }
+
+.hero h1 {
+  position: absolute;
+  z-index: 2;
+  left: var(--gut);
+  right: 4rem;
+  top: 1.25rem;
+  font: italic 400 2.6rem/1 var(--font-voz);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  text-shadow: 0 1px 1.5rem rgb(22 16 12 / 0.55);
+}
+[data-luz="dia"] .hero h1 { text-shadow: 0 0 1.5rem rgb(233 220 203 / 0.8); }
+.hero .rail { margin: 0; padding: 0; gap: 0; animation: lamp 1s var(--pop); }
+@keyframes lamp { from { filter: brightness(0.22); } to { filter: none; } }
+.hero .rail li { flex-basis: 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.hero .sh { height: calc(100svh - var(--bar) - var(--tabs) - 11.5rem); min-height: 20rem; background: none; }
+.hero .cut img { padding: 0; transform: translateY(8%) scale(1.12); }
+.hero .full img { transform: scale(1.04); }
+.hero .full {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent), linear-gradient(transparent, #000 30%, #000 62%, transparent 98%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent), linear-gradient(transparent, #000 30%, #000 62%, transparent 98%);
+  mask-composite: intersect;
+}
+.hero .cut {
+  background: var(--lamp);
+  -webkit-mask: radial-gradient(ellipse 64% 78% at 50% 54%, #000 40%, transparent 100%), linear-gradient(transparent 3%, #000 34%, #000 62%, transparent 94%);
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(ellipse 64% 78% at 50% 54%, #000 40%, transparent 100%), linear-gradient(transparent 3%, #000 34%, #000 62%, transparent 94%);
+  mask-composite: intersect;
+}
+.hero .tile { background: none; color: var(--ink); }
+
+.two { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; }
+.two > span:first-child { min-width: 0; }
+.hero .two { padding: 0 var(--gut); margin-top: -1rem; position: relative; font: 600 1.5rem/1.15 var(--font-display); letter-spacing: -0.02em; }
+.hero .two strong { font-weight: 600; color: var(--ink); }
+.hero .said { display: block; padding: 0.5rem var(--gut) 0; font-size: 1.2rem; color: var(--mute); min-height: 3.4rem; }
+.track { height: 2px; background: var(--hair); margin: 1rem var(--gut) 0; overflow: hidden; }
+.track i { display: block; height: 100%; width: 20%; background: var(--brasa); }
+
+.sect { margin-top: 3.5rem; }
+.sect h2 { margin-bottom: 1rem; }
+.all { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+.step-grid li:nth-child(even) { margin-top: 2.75rem; }
+.lema { margin: 4.5rem 0 0; }
+.lema .voz { font-size: 2rem; }
+.lema p + p { color: var(--mute); margin-top: 0.75rem; }
+
+@media (min-width: 800px) {
+  .hero { margin: -1.5rem calc(50% - 50vw) 0; }
+  .hero h1 { left: var(--col); font-size: 5rem; max-width: 26rem; top: 3rem; }
+  .hero .sh { height: calc(100svh - 14.5rem); }
+  .hero .cut img { transform: translateX(12%) scale(1); }
+  .hero .cut {
+    -webkit-mask-image: radial-gradient(ellipse 48% 80% at 62% 52%, #000 34%, transparent 100%), linear-gradient(transparent, #000 24%, #000 66%, transparent 97%);
+    mask-image: radial-gradient(ellipse 48% 80% at 62% 52%, #000 34%, transparent 100%), linear-gradient(transparent, #000 24%, #000 66%, transparent 97%);
+  }
+  .hero .two, .track { margin-left: var(--col); margin-right: var(--col); padding: 0; }
+  .hero .said { margin-inline: var(--col); padding: 0.5rem 0 0; min-height: 0; }
+}
+.lema .link { margin-top: 1.25rem; }

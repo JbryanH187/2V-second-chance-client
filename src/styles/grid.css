@@ -1,0 +1,11 @@
+/* A grid of things: picture without edge, name, price. Used by Search and Home. */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 0.9rem; }
+.grid a { display: block; width: 100%; text-decoration: none; }
+.grid .sh { aspect-ratio: 1; }
+.grid .n { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0.7rem; line-height: 1.35; }
+.grid .m { display: block; font-weight: 700; margin-top: 0.15rem; }
+.grid .m s { font-weight: 400; color: var(--mute); margin-left: 0.4rem; }
+
+@media (min-width: 800px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 1.5rem; }
+}
