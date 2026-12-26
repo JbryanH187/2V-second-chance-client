@@ -201,8 +201,12 @@ describe("Lo mío: Aparté", () => {
   });
 
   it("says where and when once the meeting is accepted", async () => {
+    // Noon of the next day, not "in 26 hours": after 10 p.m. that is already the day after.
+    const tomorrowNoon = new Date();
+    tomorrowNoon.setDate(tomorrowNoon.getDate() + 1);
+    tomorrowNoon.setHours(12, 0, 0, 0);
     signIn("comprador");
-    serveMine([], [conversation({ meeting: { messageId: "m1", place: "Plaza", at: inMinutes(26 * 60), status: "accepted", mine: false } })]);
+    serveMine([], [conversation({ meeting: { messageId: "m1", place: "Plaza", at: tomorrowNoon.toISOString(), status: "accepted", mine: false } })]);
     renderApp("/mis-anuncios?ver=aparte");
     expect(await screen.findByText(/Se ven mañana/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Artículo 1/ })).toHaveAttribute("href", `/chat/${CONVERSATION_ID}`);

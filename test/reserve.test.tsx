@@ -26,7 +26,7 @@ describe("item detail", () => {
     expect(screen.getByText("$8,500")).toBeInTheDocument();
     expect(screen.getByText("nuevo costaba $10,000")).toBeInTheDocument();
     expect(screen.getByText("Como nuevo")).toBeInTheDocument();
-    expect(screen.getByText("Vende Vendedor Demo")).toBeInTheDocument();
+    expect(screen.getByText("Lo vende Vendedor Demo")).toBeInTheDocument();
     expect(screen.getByText("Foto del modelo: Foto de prueba, CC BY-SA")).toBeInTheDocument();
     // story, then the name, then the price (the order the prototype reads in)
     const order = [screen.getByText("“Pantalla sin rayones.”"), screen.getByRole("heading", { level: 1 }), screen.getByText("$8,500")];

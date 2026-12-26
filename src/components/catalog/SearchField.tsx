@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { MAX_QUERY } from "../../lib/search-params";
 import { Icon } from "../Icon";
 
 export const SEARCH_DEBOUNCE_MS = 300;
@@ -54,6 +55,7 @@ export function SearchField({ value, label, onCommit }: Props) {
       <input
         id="q"
         type="search"
+        maxLength={MAX_QUERY}
         name="q"
         value={text}
         placeholder="Escríbelo como te salga…"

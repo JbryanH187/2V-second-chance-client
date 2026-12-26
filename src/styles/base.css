@@ -201,7 +201,10 @@ dialog.sheet::backdrop { background: var(--scrim); }
 .sheet .fi { height: 3rem; min-height: 3rem; font-size: 1.125rem; }
 .sheet__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .sheet__bar h2 { margin-bottom: 0; }
-.sheet__bar button { min-height: 2.75rem; min-width: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+.sheet__bar { margin-bottom: 1rem; }
+.sheet__x { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -0.5rem -0.75rem -0.5rem 0; }
+/* The page behind a sheet stays still (and shows no second scrollbar). */
+html:has(dialog[open]) { overflow: hidden; }
 .sheet__sub { margin: 0.25rem 0 1rem; color: var(--mute); }
 
 @media (min-width: 800px) {

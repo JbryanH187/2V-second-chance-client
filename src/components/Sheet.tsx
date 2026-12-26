@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { Icon } from "./Icon";
 
 interface Props {
   open: boolean;
@@ -6,10 +7,12 @@ interface Props {
   title: string;
   children: ReactNode;
   className?: string;
+  /** The content already ends with its own way out. */
+  noClose?: boolean;
 }
 
 /** Native modal <dialog> as a bottom sheet (centered from 800 px): focus containment, Esc and focus return come free. */
-export function Sheet({ open, onClose, title, children, className = "" }: Props) {
+export function Sheet({ open, onClose, title, children, className = "", noClose = false }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -32,7 +35,12 @@ export function Sheet({ open, onClose, title, children, className = "" }: Props)
     >
       {open ? (
         <>
-          <h2 id="sheet-title">{title}</h2>
+          <div className="sheet__bar">
+            <h2 id="sheet-title">{title}</h2>
+            {noClose ? null : (
+              <button type="button" className="sheet__x" aria-label="Cerrar" onClick={onClose}><Icon name="close" /></button>
+            )}
+          </div>
           {children}
         </>
       ) : null}

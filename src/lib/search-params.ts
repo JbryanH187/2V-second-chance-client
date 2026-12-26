@@ -5,6 +5,9 @@ import {
   type TechFeature,
 } from "./domain";
 
+/** The longest query the API accepts: more than that is a 400, so it never leaves the browser. */
+export const MAX_QUERY = 100;
+
 /** Everything the catalog shows is a function of this object, and this object is a function of the URL. */
 export interface SearchState {
   q: string;
@@ -54,7 +57,7 @@ function strings(raw: string | null): string[] {
 }
 
 export function parseSearch(params: URLSearchParams): SearchState {
-  const q = (params.get("q") ?? "").trim();
+  const q = (params.get("q") ?? "").trim().slice(0, MAX_QUERY).trim();
   const category = oneOf(CATEGORIES, params.get("category"));
   const clothing = category === "clothing";
   let minPrice = peso(params.get("minPrice"));

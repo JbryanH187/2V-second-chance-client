@@ -58,6 +58,7 @@
   .hero h1 { left: var(--col); font-size: 5rem; max-width: 26rem; top: 3rem; }
   .hero .sh { height: calc(100svh - 14.5rem); }
   .hero .cut img { transform: translateX(12%) scale(1); }
+  .step-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hero .cut {
     -webkit-mask-image: radial-gradient(ellipse 48% 80% at 62% 52%, #000 34%, transparent 100%), linear-gradient(transparent, #000 24%, #000 66%, transparent 97%);
     mask-image: radial-gradient(ellipse 48% 80% at 62% 52%, #000 34%, transparent 100%), linear-gradient(transparent, #000 24%, #000 66%, transparent 97%);

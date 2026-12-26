@@ -36,7 +36,8 @@ export default defineConfig(({ mode }) => ({
             workbox: {
               globPatterns: ["**/*.{js,css,html,woff2,svg,png,webmanifest}"],
               navigateFallback: "/index.html",
-              navigateFallbackDenylist: [/^\/api\//, /^\/media\//],
+              // /acceso belongs to an access gate in front of the app, when there is one: never answered from the cache.
+              navigateFallbackDenylist: [/^\/api\//, /^\/media\//, /^\/acceso/],
               cleanupOutdatedCaches: true,
               clientsClaim: true,
               runtimeCaching,

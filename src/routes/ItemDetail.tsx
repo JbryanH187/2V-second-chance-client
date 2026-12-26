@@ -394,7 +394,7 @@ export function Component() {
               </div>
             ))}
           </dl>
-          <p className="by">Vende {item.seller?.displayName ?? "una persona de 2V"}</p>
+          <p className="by">Lo vende {item.seller?.displayName ?? "una persona de 2V"}</p>
           {credit ? <p className="cr">{credit}</p> : null}
         </div>
       </div>

@@ -32,6 +32,8 @@ export function Component() {
   const first = pages[0];
   const last = pages[pages.length - 1];
   const total = last?.total ?? 0;
+  // While new filters are on their way the previous results stay on screen: their count is not the new one.
+  const counting = query.isFetching && !query.isFetchingNextPage;
   const loading = browsing && query.isPending;
   const failed = query.isError && items.length === 0;
   const category = state.category;
@@ -98,7 +100,7 @@ export function Component() {
                 </>
               ) : (
                 <button type="button" className="alt" onClick={wipe}>
-                  {state.q ? "Borrar y ver todo" : "Quitar filtros"}
+                  {!state.q ? "Quitar filtros" : category ? "Borrar y ver todo" : "Borrar y ver las categorías"}
                 </button>
               )}
             </div>
@@ -126,7 +128,7 @@ export function Component() {
           {items.length > 0 ? (
             <>
               <div className="line">
-                <span role="status">{articles(total)}</span>
+                <span role="status">{counting ? "Buscando…" : articles(total)}</span>
                 <button type="button" onClick={() => setSheetOpen(true)}>
                   Filtrar{filterCount > 0 ? ` (${filterCount})` : ""}
                 </button>
@@ -165,7 +167,7 @@ export function Component() {
         </div>
         <div className="sheet__foot">
           <button type="button" className="btn" onClick={() => setSheetOpen(false)}>
-            {loading ? "Ver artículos" : `Ver ${articles(total)}`}
+            {counting ? "Ver artículos" : `Ver ${articles(total)}`}
           </button>
           {filterCount > 0 ? (
             <button type="button" className="btn btn--q" onClick={clearFilters}>Limpiar filtros</button>

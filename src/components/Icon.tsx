@@ -1,6 +1,7 @@
 // Geometry from the approved prototype: 24 px grid, 1.75 stroke, round caps (the .ico class draws them).
 const PATHS = {
   back: <path d="M15 5l-7 7 7 7" />,
+  close: <path d="M6 6l12 12M18 6L6 18" />,
   chev: <path d="M9 5l7 7-7 7" />,
   home: <path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" />,
   search: (

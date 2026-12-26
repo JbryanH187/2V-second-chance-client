@@ -282,3 +282,35 @@ describe("search: results", () => {
     expect(await screen.findByText("Artículo 1")).toBeInTheDocument();
   });
 });
+
+describe("search: found by the end-to-end audit", () => {
+  it("never sends a query longer than the API takes, typed or in the link", async () => {
+    const seen: string[] = [];
+    recordSearches((params) => { seen.push(params.get("q") ?? ""); return page([card(1)]); });
+    renderApp(`/buscar?q=${"a".repeat(500)}`);
+    await screen.findByText(/artículo/);
+    expect(seen[0]).toHaveLength(100);
+    expect(screen.getByRole("searchbox")).toHaveAttribute("maxlength", "100");
+  });
+
+  it("the filters close with their own button, and a count still on its way is not shown as final", async () => {
+    let slow = false;
+    server.use(
+      brandsHandler,
+      http.get("/api/items", async () => {
+        if (slow) await delay("infinite");
+        return HttpResponse.json(page([card(1)], { total: 66 }));
+      }),
+    );
+    const user = userEvent.setup();
+    renderApp("/buscar?category=phones");
+    await screen.findByText("66 artículos");
+    const sheet = await openFilters(user);
+    expect(within(sheet).getByRole("button", { name: "Ver 66 artículos" })).toBeInTheDocument();
+    slow = true;
+    await user.click(within(sheet).getByRole("checkbox", { name: /Como nuevo/ }));
+    expect(await within(sheet).findByRole("button", { name: "Ver artículos" })).toBeInTheDocument();
+    await user.click(within(sheet).getByRole("button", { name: "Cerrar" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Filtrar" })).toBeNull());
+  });
+});

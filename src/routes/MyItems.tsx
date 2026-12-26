@@ -111,7 +111,7 @@ function OwnSheet({ item, conversation, onClose, onError }: {
   );
 
   return (
-    <Sheet open onClose={onClose} title={displayName(item.title)}>
+    <Sheet open onClose={onClose} title={displayName(item.title)} noClose>
       <p className="sheet__sub">{label(STATUS_LABEL, item.status)}, {formatPrice(item.priceCents)}</p>
       {item.pausedByAdmin ? <p className="hint">Lo pausó el equipo de 2V. Solo el equipo puede volver a publicarlo.</p> : null}
       <Link className="act" to={`/articulo/${item.id}`}>Ver el artículo</Link>
